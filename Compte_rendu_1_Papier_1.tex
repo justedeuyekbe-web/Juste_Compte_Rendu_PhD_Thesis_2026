@@ -1,0 +1,311 @@
+\documentclass[12pt]{beamer}
+%\usetheme{AnnArbor}
+%\usetheme{Antibes}
+%\usetheme{Bergen}
+%\usetheme{Berlin}
+%\usetheme{Berkeley}
+%\usetheme{Boadilla}
+%\usetheme{CambridgeUS}
+%\usetheme{Copenhagen}
+%\usetheme{Cuerna}
+%\usetheme{Darmstadt}
+%\usetheme{EastLansing}
+%\usetheme{focus}
+%\usetheme{Frankfurt}
+%\usetheme{Goettingen}
+%\usetheme{Hannover}
+%\usetheme{JuanLesPins}
+%\usetheme{Luebeck}
+\usetheme{Madrid}
+%\usetheme{Malmoe}
+%\usetheme{Marburg}
+%\usetheme{metropolis}
+%\usetheme{Montpellier}
+%\usetheme{PaloAlto}
+%\usetheme{Pittsburgh}
+%\usetheme{Rochester}
+%\usetheme{Singapore}
+%\usetheme{Szeged}
+%\usetheme{Warsaw}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetheme{default}
+\usepackage[french]{babel}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}			% pour prendre plusieurs lignes dans un tableau
+\usepackage{amsthm}
+\usepackage{tabularx}
+\usepackage{mathrsfs}			% plein de trucs pour les sciences			% syProjetmboles mathématiques
+\usepackage{latexsym}			% symboles mathématiques
+\usepackage{moreverb}			% inclure un code source
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{color}
+\usepackage[tight,bf]{subfigure}
+\usepackage{wrapfig}
+\usepackage{anyfontsize}
+\usepackage{pgf}
+\usepackage{bm}
+\everymath{\displaystyle}
+\setbeamertemplate{caption}[numbered]
+\setbeamercolor{footnote mark}{fg=red!75!black}
+
+
+
+\author[]{{\footnotesize \textbf{DEUYEKBE JUSTE}}\\
+	{\tiny \textit{PhD Student, University of Ngaoundéré}}\\
+	{{\scriptsize Supervisors:}}}
+
+\title{\textbf{Forward gain tracks the mean-response share of the Fisher information in non-Hermitian bosonic ladders}}
+
+\date{{\scriptsize 1$^{\textbf{st}}$ December 2026}}
+\subject{}
+\setbeamercovered{transparent}
+\setbeamertemplate{navigation symbols}{}
+
+\institute[]{
+	
+	\begin{tabular}{lcr}
+		%\noindent
+		\begin{minipage}[t]{0.31\linewidth}
+			\centering
+			\textbf{{\tiny SERGE GUY Nana Engo}}\\
+			\textit{{\tiny Professor,}}\\
+			\textit{{\tiny University of Yaoundé I}}
+		\end{minipage}\hfill
+		\begin{minipage}[t]{0.31\linewidth}
+			\centering
+			\textbf{{\tiny NSANGOU MAMA}}\\
+			\textit{{\tiny Professor,}}\\
+			\textit{{\tiny University of Maroua}}
+		\end{minipage}\hfill
+		\begin{minipage}[t]{0.31\linewidth}
+			\centering
+			\textbf{{\tiny Philippe DJORWE}}\\
+			\textit{{\tiny Lecturer,}}\\
+			\textit{{\tiny University of Ngaoundéré}}
+		\end{minipage}
+	\end{tabular}
+}
+
+
+\begin{document}
+	
+	
+	\begin{frame}%[plain]
+		\begin{center}
+			\begin{scriptsize}
+				\begin{center}
+					\begin{tabular}{c}
+						\textbf{Compte Rendu \No 1 du Papier \url{arXiv:2609.04492v2 [quant-ph]}}
+					\end{tabular}
+				\end{center}
+			\end{scriptsize}
+			\color{black} \rule{11.5cm}{-0.05cm} \color{blue}
+			%\textbf{\large{}}\\
+			\titlepage
+		\end{center}
+	\end{frame}	
+	
+	
+	
+	%		
+	
+	\begin{frame}
+		\frametitle{\textbf{Plan détaillé}}
+		%\transsplitverticalin[duration=1,direction=100] \transboxout<1>
+		%\transsplitverticalin[duration=1,direction=100] \transboxin<1>
+		%\tableofcontents
+		
+		\begin{enumerate}%[font=\color{red!50!orange}] 
+			\item \textbf{Contexte scientifique}
+			\item \textbf{Problème résolu} 
+			\item  \textbf{Question de recherche}
+			\item \textbf{Objectif principal}
+			\item \textbf{Les résultats clés obtenus}
+		\end{enumerate}
+		
+	\end{frame}
+	
+	\section{\textbf{I. Contexte scientifique}}
+	\begin{frame}{\textbf{I. Contexte scientifique}}{}
+		\textbf{1- Phénomène physique :}\\
+		
+		\begin{itemize}
+			\item En physique quantique et en photonique, les réseaux non-hermitiens (systèmes ouverts avec pertes et gain asymétriques) présentent l'effet de peau non-hermitien (non-Hermitian skin effect). Lorsqu'une particule saute plus facilement vers la droite (\(Je^{+g}\)) que vers la gauche (\(Je^{-g}\)), tous les états propres s'accumulent à une extrémité du réseau.
+			
+			\item Les réseaux bosoniques non-hermitiens (comme les réseaux de cavités optomécaniques ou photoniques non-réciproques) sont étudiés pour la conception de capteurs haute précision (suscitant un fort intérêt en métrologie quantique).
+		\end{itemize}
+		
+	\end{frame}	
+	
+	
+	\begin{frame}{\textbf{I. Contexte scientifique}}{}
+		\textbf{2- Idée d'origine :}\\
+		
+		\begin{itemize}
+			\item Une minuscule perturbation de fréquence (le signal à mesurer) appliquée sur un site est    amplifiée exponentiellement avec la longueur du réseau (⁠\(e^{gN}\)). On a donc proposé ces réseaux comme des super-capteurs.
+		\end{itemize}
+		
+		
+		\textbf{3- Controverse :}\\
+		
+		\begin{itemize}
+			%\item Si l'amplification augmente l'amplitude du signal en sortie, elle amplifie également le bruit du vide. La question de savoir si ces réseaux améliorent réellement la précision métrologique à nombre de photons intracavité fixé reste un sujet très débattu dans la littérature.
+			\item  Cette amplification géante multiplie le signal, mais elle multiplie aussi le bruit quantique en même temps. De plus, les vecteurs propres deviennent quasi colinéaires (mesuré par un grand facteur de Petermann \(K\)), ce qui dégrade la précision.
+		\end{itemize}	
+	\end{frame}	
+	
+	
+	
+	
+	\section{\textbf{II. Problème résolu}}
+	\begin{frame}{\textbf{II. Problème résolu}}{}
+		\begin{block}{Problème principal}
+			Jusqu'ici, les études comparaient souvent des architectures différentes sans fixer les mêmes contraintes (nombre de photons différent, proximité différente de l'instabilité). De plus, on a suggéré qu'une échelle à peaux opposées (deux chaînes couplées dont les effets de peau pointent en sens inverses) pourrait séparer l'amplification du signal de l'accumulation du bruit.	
+		\end{block}	
+		
+		\textbf{Sous problèmes}
+		\begin{itemize}
+			\item Le problème physique: Les métriques de sensibilité basées uniquement sur le gain en puissance surévaluent les performances réelles d'un capteur dès lors que l'on fixe le budget de photons.
+		\end{itemize}        
+	\end{frame}	
+	
+	
+	\section{\textbf{II. Problème résolu}}
+	\begin{frame}{\textbf{II. Problème résolu}}{}
+		\textbf{Sous problèmes}
+		\begin{itemize}
+			\item Le piège numérique/méthodologique résolu : L'étude identifie une erreur d'indexation subtile lors de la réification réelle de la matrice de dérive complexe des systèmes multimodes. L'utilisation d'une convention d'indice entrelacé \(2(N-1)\)  au lieu d'une convention par blocs \(N-1\)  isole artificiellement la dérivée de mesure pour  \(N \geq 2\), créant l'illusion erronée d'un plafond de réponse égal à l'unité. La correction de cet indice rétablit les véritables valeurs de réponse du réseau.
+		\end{itemize}        
+	\end{frame}	
+	
+	
+	
+	
+	\section{\textbf{III. Question de recherche}}
+	\begin{frame}{\textbf{III. Question de recherche}}{}
+		\begin{block}{Question principale}
+			À budget de photons fixe et à marge de stabilité égale, une échelle bosonique à peaux opposées permet-elle réellement d'obtenir une meilleure précision métrologique qu'une chaîne simple ou qu'une cavité unique ?        
+		\end{block}	
+		
+		\textbf{Sous Questions:}\\
+		
+		% \begin{block}{Sous Questions}
+			\begin{itemize}
+				\item Comment l'information de Fisher classique d'un état Gaussien intracavité se répartit-elle entre la réponse directe du champ moyen et la réponse des fluctuations de la covariance de bruit?
+				
+				\item Existe-t-il une relation universelle reliant l'amplification (gain direct) à la dégradation de la réponse du champ moyen, quelle que soit l'architecture du réseau?
+			\end{itemize}       
+			%\end{block}
+			
+		\end{frame}	
+		
+		
+		
+		\section{\textbf{III. Question de recherche}}
+		\begin{frame}{\textbf{III. Question de recherche}}{}
+			
+			\textbf{Sous Questions:}\\
+			
+			% \begin{block}{Sous Questions}
+				\begin{itemize}                
+					\item  Quel est l'impact des contraintes de stabilité dynamique (barrière de Hurwitz) et du conditionnement numérique sur les performances maximales exploitables?
+				\end{itemize}       
+				%\end{block}
+				
+			\end{frame}	
+			
+			
+			
+			
+			
+			
+			\section{\textbf{Objectif principal}}
+			\begin{frame}{Objectif principal}{}
+				\begin{block}{Objectif principal}
+					\begin{itemize}
+						\item évaluer
+						l’information de Fisher classique des états gaussiens du champ intracavité, décomposée en
+						termes de réponse moyenne et de réponse de covariance, pour une chaîne bosonique unique
+						et une échelle à deux chaînes à effet de peau opposé (opposing-skin ladder).
+						\item  Établir une règle de conception universelle pour les capteurs linéaires amplificateurs en séparant l'information contenue dans le signal moyen de celle cachée dans les fluctuations de bruit.
+						
+					\end{itemize}
+					
+					
+					
+				\end{block}
+				
+			\end{frame}	
+			
+			
+			
+			\section{\textbf{IV. Résulats clés obtenus}}
+			\begin{frame}{\textbf{IV. Résulats clés obtenus}}{}
+				\begin{block}{Un piège méthodologique découvert (Sec. 2.2) }
+					Lorsqu'on transforme le système complexe en système réel (« réalification »), une mauvaise indexation (\(2(N-1)\) au lieu de \(N-1\)) passe tous les tests pour une seule cavité (\(N=1\)), mais sous-estime l'information d'un facteur 170 pour \(N=16\), inversant complètement les conclusions.
+				\end{block}
+				
+				\begin{block}{La loi d'échelle universelle (Sec. 2.3)}
+					\begin{itemize}%[font=\color{red!50!orange}, label=\ding{45}]
+						\item Sur les 15 432 configurations validées, l'architecture (chaîne vs échelle) n'explique presque rien (\(R^2 = 0.211\)).
+						\item En revanche, la part de réponse moyenne \(\rho \) suit une courbe unique en fonction du gain vers l'avant \(G_{\text{fwd}}\) (\(R^2 = 0.978\)) :
+						\begin{itemize}
+							\item À gain négatif (\(< 0\text{ dB}\)), \(\rho \approx 0.97\) (l'information est dans le champ moyen).
+						\end{itemize} 
+					\end{itemize}   
+				\end{block}	
+				
+			\end{frame}	
+			
+			
+			
+			\section{\textbf{IV. Résulats clés obtenus}}
+			\begin{frame}{\textbf{IV. Résulats clés obtenus}}{}
+				
+				\begin{block}{La loi d'échelle universelle (Sec. 2.3)} 
+					\begin{itemize}
+						\item Au-dessus de \(60\text{ dB}\), \(\rho < 2 \times 10^{-3}\) (l'information a presque totalement disparu du champ moyen).
+					\end{itemize}
+				\end{block}	
+				
+				\begin{block}{Le transfert vers le bruit et le rôle de 
+						⁠ (Sec. 2.4 et 2.5)}
+					\begin{itemize}
+						\item L'amplification ne crée pas d'information gratuite dans le signal : elle déplace l'information vers la covariance du bruit, qui devient extrêmement mal conditionnée.
+						
+						\item Le couplage 
+						⁠ entre les deux chaînes crée une boucle de rétroaction fermée  qui déclenche une instabilité dès de gain. Il ne « répare » donc pas le capteur à gain égal ; il sert uniquement à limiter le gain pour rester dans une zone stable.
+						
+					\end{itemize}
+					
+				\end{block}	
+			\end{frame}
+			
+			
+			
+			
+			\begin{frame}{Fin}
+				\transsplitverticalin[duration=1,direction=100] \transboxout<1>
+				\transsplitverticalin[duration=1,direction=100] \transboxin<1>
+				
+				\textbf{Références}\\
+				
+				1. \url{arXiv:2609.04492v1 [quant-ph]}\\
+				
+				2. \url{arXiv:2609.04492v2 [quant-ph]}
+				
+			\end{frame}
+			
+			
+			
+			
+		\end{document}
